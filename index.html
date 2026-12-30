@@ -1,52 +1,83 @@
 <!DOCTYPE html>
-
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>ЭВО-ВОРС — EVA-коврики</title>
+<!-- ===== СТИЛИ: цвета и оформление ===== -->
 <style>
 :root{--bg:#0d100f;--panel:#171b19;--line:#2a302d;--text:#f5f6f4;--muted:#aab2ad;--accent:#d9ff3f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
 header{padding:22px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d100fee;backdrop-filter:blur(12px);z-index:5}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav-brand{display:flex;flex-direction:column;gap:4px;min-width:0}
 .subtitle{font-size:12px;color:var(--muted);letter-spacing:.01em;font-weight:400}
 .menu-wrap{position:relative;flex-shrink:0}
 .menu-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);font-size:25px;line-height:1;cursor:pointer}
-.menu-panel{display:none;position:absolute;right:0;top:50px;width:min(290px,calc(100vw - 36px));padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 35px #0009;z-index:20}
-.menu-panel.open{display:block}
-.menu-panel input{width:100%;background:#0e1210;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
-.menu-links{display:grid;gap:5px;margin-top:8px}
-.menu-links a{display:block;padding:9px 5px;color:var(--text);text-decoration:none}
 .card[hidden]{display:none!important}
-@media(max-width:760px){.nav{align-items:flex-start}.nav nav{display:none}.subtitle{max-width:250px;line-height:1.35}}.logo{font-weight:900;letter-spacing:.08em;font-size:22px}.logo span{color:var(--accent)}
-nav{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14px}
-nav a:hover,.btn:hover{border-color:var(--accent)}.hero{padding:70px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:760px){
+.nav{align-items:flex-start}
+.nav nav{display:none}
+.subtitle{max-width:250px;line-height:1.35}
+}
+.logo{font-weight:900;letter-spacing:.08em;font-size:22px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a,.btn{border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14px}
+nav a:hover,.btn:hover{border-color:var(--accent)}
+.hero{padding:70px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(38px,6vw,70px);line-height:.98;letter-spacing:-.04em;margin:16px 0}h1 em{font-style:normal;color:var(--accent)}
+h1{font-size:clamp(38px,6vw,70px);line-height:.98;letter-spacing:-.04em;margin:16px 0}
+h1 em{font-style:normal;color:var(--accent)}
 .hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:560px}
 .hero-box{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#202622,#111412);padding:26px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
-.hero-box strong{font-size:26px}.hero-box p{font-size:14px}.hero-mark{font-size:68px;font-weight:900;color:var(--accent);letter-spacing:-.08em}
-.section{padding:40px 0 60px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}
-h2{font-size:clamp(28px,4vw,42px);margin:8px 0}.muted{color:var(--muted);line-height:1.5}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}.tab{cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:700}.tab.active{background:var(--accent);color:#10130e;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.gallery{height:260px;background:#202522;display:grid;place-items:center;position:relative;overflow:hidden}.gallery img{width:100%;height:100%;object-fit:cover}.photo-placeholder{color:#77817a;text-align:center;padding:20px}.photo-placeholder b{display:block;color:#c6cec9;margin-bottom:8px}
-.card-body{padding:20px}.tag{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase}.card h3{font-size:24px;margin:9px 0}.card p{color:var(--muted);line-height:1.5;margin:0 0 18px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}.price{font-weight:800}.btn.primary{background:var(--accent);color:#10130e;border-color:var(--accent);font-weight:800;cursor:pointer}
-.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:760px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c7cfca}input,select,textarea{width:100%;background:#0e1210;color:var(--text);border:1px solid #343c37;border-radius:10px;padding:13px;font:inherit}textarea{min-height:90px;resize:vertical}.form-note{font-size:13px;color:var(--muted);margin:14px 0}.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hero-box strong{font-size:26px}
+.hero-box p{font-size:14px}
+.hero-mark{font-size:68px;font-weight:900;color:var(--accent);letter-spacing:-.08em}
+.section{padding:40px 0 60px}
+.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}
+h2{font-size:clamp(28px,4vw,42px);margin:8px 0}
+.muted{color:var(--muted);line-height:1.5}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+.tab{cursor:pointer;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:700}
+.tab.active{background:var(--accent);color:#10130e;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery{height:260px;background:#202522;display:grid;place-items:center;position:relative;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:20px}
+.tag{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.card h3{font-size:24px;margin:9px 0}
+.card p{color:var(--muted);line-height:1.5;margin:0 0 18px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font-weight:800}
+.btn.primary{background:var(--accent);color:#10130e;border-color:var(--accent);font-weight:800;cursor:pointer}
+.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:760px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;color:#c7cfca}
+input,select,textarea{width:100%;background:#0e1210;color:var(--text);border:1px solid #343c37;border-radius:10px;padding:13px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.form-note{font-size:13px;color:var(--muted);margin:14px 0}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
 .hidden{display:none!important}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr}.gallery{height:230px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{display:block}.nav{align-items:flex-start;flex-direction:column}}
-
-
-
-
-/* Обновлённый интерфейс */
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:48px}
+.grid{grid-template-columns:1fr}
+.gallery{height:230px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.section-head{display:block}
+.nav{align-items:flex-start;flex-direction:column}
+}
 :root{--accent:#b9e6d3;--accent2:#8bb8e8;--panel:#18211f;--line:#34443f}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-button,a,.btn{ -webkit-tap-highlight-color:transparent}
+button,a,.btn{-webkit-tap-highlight-color:transparent}
 .btn,nav a,.tab,.menu-btn,.gallery-arrow{transition:transform .22s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;font-weight:700;background:linear-gradient(120deg,#b9e6d3,#8bb8e8);color:#10201d;border:0;box-shadow:0 5px 18px #8bb8e822}
 .btn:hover,.tab:hover,nav a:hover{transform:translateY(-2px);box-shadow:0 8px 22px #8bb8e82b}
@@ -61,21 +92,20 @@ nav a,.btn:not(.primary){border:1px solid #526b68;background:linear-gradient(120
 .form-actions{align-items:center}
 .form-actions .btn{min-width:170px}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8bb8e8;outline-offset:3px}
-
-
-
-
 .gallery-controls{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:2}
 .gallery-arrow{width:38px;height:38px;border:1px solid #ffffff66;border-radius:50%;background:#172522dd;color:white;font-size:25px;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
 .gallery-arrow:hover{background:linear-gradient(120deg,#b9e6d3,#8bb8e8);color:#10201d;transform:scale(1.06)}
 .gallery-dots{display:flex;gap:6px;padding:8px 12px;border-radius:20px;background:#101715aa;backdrop-filter:blur(8px)}
 .gallery-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#aab9b4;cursor:pointer}
 .gallery-dot.active{width:20px;border-radius:8px;background:linear-gradient(90deg,#b9e6d3,#8bb8e8)}
-@media(max-width:760px){.form-actions .btn{flex:1}.btn{min-height:48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-
-/* Side drawer navigation and more prominent controls */
+@media(max-width:760px){
+.form-actions .btn{flex:1}
+.btn{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important}
+}
 .menu-wrap{margin-left:auto}
 .menu-btn{width:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #8bb8e866;border-radius:16px;background:linear-gradient(135deg,#b9e6d3 0%,#8bb8e8 100%);box-shadow:0 7px 20px #0005;transition:transform .22s ease,box-shadow .22s ease}
 .menu-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0007}
@@ -89,33 +119,52 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .drawer-link{display:flex;align-items:center;gap:14px;min-height:82px;padding:15px;border:1px solid #b9e6d355;border-radius:17px;background:linear-gradient(120deg,#b9e6d31c,#8bb8e81c);transition:transform .2s ease,background .2s ease,border-color .2s ease}
 .drawer-link:hover{transform:translateX(4px);background:linear-gradient(120deg,#b9e6d344,#8bb8e844);border-color:#b9e6d3}
 .drawer-link>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:5px}
-.drawer-link b{font-size:17px;color:#f7fffb;font-weight:800}.drawer-link small{font-size:13px;color:#c1d4ce}
+.drawer-link b{font-size:17px;color:#f7fffb;font-weight:800}
+.drawer-link small{font-size:13px;color:#c1d4ce}
 .drawer-icon{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;border-radius:13px;background:linear-gradient(135deg,#b9e6d3,#8bb8e8);color:#10201d;font-size:22px;font-weight:900}
-.drawer-arrow{font-size:30px;color:#b9e6d3}.drawer-contact{display:flex;flex-direction:column;gap:10px}.drawer-contact summary{list-style:none;cursor:pointer}.drawer-contact summary::-webkit-details-marker{display:none}.drawer-contact[open] summary .drawer-arrow{transform:rotate(90deg)}.drawer-contact-options{display:grid;gap:9px;padding-left:12px;animation:drawerOptionsIn .2s ease}.drawer-contact-option{display:flex;align-items:center;gap:12px;min-height:64px;padding:11px 14px;border:1px solid #b9e6d344;border-radius:14px;background:#ffffff0b;color:#f7fffb;transition:background .2s ease,transform .2s ease}.drawer-contact-option:hover{background:#b9e6d322;transform:translateX(3px)}.drawer-contact-option>span:first-child{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#b9e6d3,#8bb8e8);color:#10201d;font-size:19px;font-weight:900}.drawer-contact-option>span:last-child{display:flex;flex-direction:column;gap:4px}.drawer-contact-option b{font-size:15px}.drawer-contact-option small{font-size:13px;color:#c1d4ce}@keyframes drawerOptionsIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}.drawer-footer{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff22;color:#9eb4ac;font-size:13px}
+.drawer-arrow{font-size:30px;color:#b9e6d3}
+.drawer-contact{display:flex;flex-direction:column;gap:10px}
+.drawer-contact summary{list-style:none;cursor:pointer}
+.drawer-contact summary::-webkit-details-marker{display:none}
+.drawer-contact[open] summary .drawer-arrow{transform:rotate(90deg)}
+.drawer-contact-options{display:grid;gap:9px;padding-left:12px;animation:drawerOptionsIn .2s ease}
+.drawer-contact-option{display:flex;align-items:center;gap:12px;min-height:64px;padding:11px 14px;border:1px solid #b9e6d344;border-radius:14px;background:#ffffff0b;color:#f7fffb;transition:background .2s ease,transform .2s ease}
+.drawer-contact-option:hover{background:#b9e6d322;transform:translateX(3px)}
+.drawer-contact-option>span:first-child{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#b9e6d3,#8bb8e8);color:#10201d;font-size:19px;font-weight:900}
+.drawer-contact-option>span:last-child{display:flex;flex-direction:column;gap:4px}
+.drawer-contact-option b{font-size:15px}
+.drawer-contact-option small{font-size:13px;color:#c1d4ce}
+@keyframes drawerOptionsIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.drawer-footer{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff22;color:#9eb4ac;font-size:13px}
 body.drawer-open{overflow:hidden}
 .btn{min-height:54px;padding:14px 21px;font-size:16px;font-weight:800;letter-spacing:.01em;border-radius:13px}
-.form-actions{gap:13px}.tab{min-height:49px;padding:12px 20px;font-size:15px;font-weight:800}
-.card-bottom .btn,.card .btn{min-height:50px;font-size:15px;font-weight:800}input,select,textarea{font-size:16px}
-@media(max-width:760px){.menu-btn{width:52px;height:52px}.btn{min-height:56px;font-size:16px}.tab{min-height:52px;font-size:15px}.drawer-link{min-height:88px}.drawer-link b{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.side-drawer,.drawer-backdrop,.drawer-link,.menu-btn{transition:none}}
-
-
-/* Плавная анимация и мягкое появление элементов */
+.form-actions{gap:13px}
+.tab{min-height:49px;padding:12px 20px;font-size:15px;font-weight:800}
+.card-bottom .btn,.card .btn{min-height:50px;font-size:15px;font-weight:800}
+input,select,textarea{font-size:16px}
+@media(max-width:760px){
+.menu-btn{width:52px;height:52px}
+.btn{min-height:56px;font-size:16px}
+.tab{min-height:52px;font-size:15px}
+.drawer-link{min-height:88px}
+.drawer-link b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+.side-drawer,.drawer-backdrop,.drawer-link,.menu-btn{transition:none}
+}
 @keyframes evoFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes evoButtonGlow{0%,100%{box-shadow:0 5px 18px #8bb8e822}50%{box-shadow:0 7px 24px #8bb8e855}}
 body{scroll-behavior:smooth}
-.hero-copy,.hero-box{animation:evoFadeUp .75s cubic-bezier(.2,.8,.2,1) both}
+.hero-box{animation:evoFadeUp .75s cubic-bezier(.2,.8,.2,1) both}
 .hero-box{animation-delay:.12s}
-
 .btn.primary{animation:evoButtonGlow 4s ease-in-out infinite}
 .menu-btn span{transform-origin:center}
 .menu-btn:active,.btn:active,.tab:active{transform:scale(.97)}
 .card,.form-panel,.section-head,.gallery-controls{transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
 .card:hover{box-shadow:0 18px 42px #0005}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-
-/* Карточки каталога: оформление как на мобильном примере */
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 :root{--bg:#0d100f;--panel:#18211f;--line:#34443f;--text:#f5f6f4;--muted:#aab2ad}
 header{padding:22px 0;background:#0d100f}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
@@ -128,31 +177,30 @@ header{padding:22px 0;background:#0d100f}
 .card .price{font-size:16px;line-height:1.25;font-weight:800;max-width:68%;color:#f5f6f4}
 .card .btn{flex:0 0 auto;min-width:112px;min-height:52px;padding:12px 18px;border-radius:14px;font-size:16px}
 @media(max-width:600px){
-  .nav{flex-direction:row;align-items:flex-start}
-  header{padding:22px 0}
-  .logo{font-size:22px}
-  .subtitle{font-size:12px;max-width:250px}
-  .hero{padding-top:44px;padding-bottom:28px}
-  .section{padding:32px 0 48px}
-  .grid{gap:16px}
-  .card{border-radius:22px}
-  .card-body{padding:20px 18px}
-  .card h3{font-size:24px}
-  .card p{font-size:17px}
-  .card-bottom{align-items:center;gap:10px}
-  .card .price{font-size:15px;max-width:66%}
-  .card .btn{min-width:104px;min-height:50px;padding:10px 14px;font-size:15px}
+.nav{flex-direction:row;align-items:flex-start}
+header{padding:22px 0}
+.logo{font-size:22px}
+.subtitle{font-size:12px;max-width:250px}
+.hero{padding-top:44px;padding-bottom:28px}
+.section{padding:32px 0 48px}
+.grid{gap:16px}
+.card{border-radius:22px}
+.card-body{padding:20px 18px}
+.card h3{font-size:24px}
+.card p{font-size:17px}
+.card-bottom{align-items:center;gap:10px}
+.card .price{font-size:15px;max-width:66%}
+.card .btn{min-width:104px;min-height:50px;padding:10px 14px;font-size:15px}
 }
-
-
-/* Плавающая кнопка возврата наверх */
 .back-to-top{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border:1px solid #8bb8e866;border-radius:18px;background:linear-gradient(135deg,#b9e6d3 0%,#8bb8e8 100%);color:#10201d;font-size:30px;font-weight:900;line-height:1;box-shadow:0 8px 24px #0007;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,visibility .25s ease,transform .25s ease;cursor:pointer}
 .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 .back-to-top:active{transform:scale(.94)}
-@media(max-width:600px){.back-to-top{right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:17px}}
-@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
-
-/* Аксессуары для каждой модели квадроцикла */
+@media(max-width:600px){
+.back-to-top{right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){
+.back-to-top{transition:none}
+}
 .accessory-toggle{margin-top:16px;width:100%;justify-content:center;cursor:pointer}
 .accessory-panel{display:none;margin-top:14px;padding:14px;border:1px solid #40534d;border-radius:14px;background:#111a18}
 .accessory-panel.open{display:grid;gap:10px}
@@ -162,68 +210,34 @@ header{padding:22px 0;background:#0d100f}
 .accessory-add{flex-shrink:0;border:1px solid #8bb8e8;background:transparent;color:#c7e7dc;border-radius:9px;padding:8px 10px;font-weight:800;cursor:pointer}
 .accessory-add.selected{background:linear-gradient(120deg,#b9e6d3,#8bb8e8);color:#10201d}
 .accessory-summary{font-size:13px;color:#b9e6d3;margin:2px 0 0}
-@media(max-width:520px){.accessory-item{align-items:flex-start;flex-direction:column}.accessory-add{width:100%}}
-
-
-/* Компактные и заметные кнопки аксессуаров */
+@media(max-width:520px){
+.accessory-item{align-items:flex-start;flex-direction:column}
+.accessory-add{width:100%}
+}
 .accessory-toggle{width:auto;min-width:0;min-height:38px;padding:8px 14px;margin-top:12px;border:1px solid #b9e6d3;background:linear-gradient(120deg,#b9e6d3,#8bb8e8);color:#10201d;font-size:13px;font-weight:900;border-radius:10px;box-shadow:0 4px 14px #8bb8e844}
 .accessory-toggle:hover{transform:translateY(-1px);box-shadow:0 6px 18px #8bb8e866}
 .accessory-add{width:auto;min-width:82px;min-height:32px;padding:6px 10px;font-size:12px;border:1px solid #b9e6d3;background:#243b36;color:#e5fff4;border-radius:8px}
 .accessory-add.selected{background:linear-gradient(120deg,#b9e6d3,#8bb8e8);color:#10201d;border-color:transparent}
-@media(max-width:520px){.accessory-item{align-items:center;flex-direction:row}.accessory-add{width:auto;min-width:82px;min-height:32px;padding:6px 10px;font-size:12px}}
-
-
-/* Кнопка аксессуаров: контрастная, компактная, в фирменном стиле */
-.card .btn.accessory-toggle{
-  display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+@media(max-width:520px){
+.accessory-item{align-items:center;flex-direction:row}
+.accessory-add{width:auto;min-width:82px;min-height:32px;padding:6px 10px;font-size:12px}
+}
+.card .btn.accessory-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
   width:auto!important;min-width:0!important;min-height:38px!important;
   margin-top:14px!important;padding:8px 13px!important;
   border:1px solid #b9e6d3!important;border-radius:11px!important;
   background:linear-gradient(120deg,#b9e6d3 0%,#8bb8e8 100%)!important;
   color:#10201d!important;font-size:13px!important;font-weight:900!important;
   line-height:1.1!important;letter-spacing:.01em!important;
-  box-shadow:0 4px 13px #8bb8e855!important;opacity:1!important;
-}
+  box-shadow:0 4px 13px #8bb8e855!important;opacity:1!important;}
 .card .btn.accessory-toggle::before{content:'＋';font-size:16px;font-weight:900;line-height:1}
 .card .btn.accessory-toggle:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 17px #8bb8e877!important}
 .card .btn.accessory-toggle:focus-visible{outline:3px solid #f5f6f4;outline-offset:3px}
 .card .btn.accessory-toggle[aria-expanded="true"]::before{content:'−'}
-
-/* Фото F103 и PZ2600: показываем целиком, без обрезки */
-.f103-gallery,.pz2600-gallery{
-  height:auto;
-  min-height:0;
-  display:block;
-  overflow:visible;
-  background:#111a18;
-  padding:0;
-}
-.f103-gallery img,.pz2600-gallery img{
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:none;
-  object-fit:contain;
-  object-position:center;
-  padding:0;
-  margin:0 auto;
-}
-
-/* На телефонах фото также остаются целиком в кадре */
-@media(max-width:760px){
-  .f103-gallery,.pz2600-gallery{height:auto!important;max-height:none!important;}
-  .f103-gallery img,.pz2600-gallery img{height:auto!important;max-height:none!important;object-fit:contain!important;}
-}
-
-
-
-
 .accessory-quantity{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .accessory-quantity strong{min-width:1.2em;text-align:center;font-variant-numeric:tabular-nums}
 .accessory-quantity .accessory-add{min-width:34px;padding:5px 10px}
 .accessory-quantity .accessory-add:disabled{opacity:.35;cursor:not-allowed}
-
-
 #orderMessageLayer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);padding:18px;align-items:center;justify-content:center}
 #orderMessageLayer.open{display:flex}
 .order-message-card{width:min(100%,520px);max-height:90vh;overflow:auto;background:#111713;color:#fff;border:1px solid #31533b;border-radius:20px;padding:22px;box-shadow:0 20px 70px rgba(0,0,0,.55)}
@@ -239,10 +253,10 @@ header{padding:22px 0;background:#0d100f}
 .order-message-actions .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .order-copy-status{min-height:1.2em;margin-bottom:0;font-size:13px}
 .accessory-add:disabled{opacity:.35;cursor:not-allowed}
-
 </style>
 </head>
 <body>
+<!-- ===== ШАПКА САЙТА ===== -->
 <header><div class="wrap nav">
 <div class="nav-brand"><a class="logo" href="#">ЭВО-<span>ВОРС</span></a><div class="subtitle">Производство автоковриков и аксессуаров для ATV</div></div>
 <div class="menu-wrap"><button aria-controls="sideDrawer" aria-expanded="false" aria-label="Открыть боковое меню" class="menu-btn" id="menuToggle"><span></span><span></span><span></span></button></div></div></header>
@@ -262,12 +276,16 @@ header{padding:22px 0;background:#0d100f}
 <main>
 <section class="wrap hero">
 <div><div class="eyebrow">EVA-коврики на заказ · Ярославль</div><h1>Чистый салон.<br/><em>Точный подбор.</em></h1><p>Коврики для автомобилей, квадроциклов и автобусов. Выберите категорию или оставьте заявку — поможем подобрать комплект под вашу технику.</p><div class="form-actions"><a class="btn primary" href="#catalog">Выбрать категорию</a></div></div>
+<!-- ===== ГЛАВНЫЙ БЛОК ===== -->
 <div class="hero-box"><div class="hero-mark">EVA</div><div><strong>ЭВО-ВОРС</strong><p>Индивидуальный подбор ковриков<br/>Ярославль · Заказы через ВКонтакте</p></div></div>
 </section>
+<!-- ===== КАТАЛОГ ===== -->
 <section class="wrap section" id="catalog">
 <div class="section-head"><div><div class="eyebrow">Каталог</div><h2>Выберите технику</h2></div><div class="muted">Товары для квадроциклов<br/>Автомобильные заказы по модели</div></div>
 <div class="tabs"><button class="tab active" data-tab="atv">Квадроциклы</button><button class="tab" data-tab="cars">Автомобили</button><button class="tab" data-tab="buses">Автобусы</button></div>
+<!-- ===== КВАДРОЦИКЛЫ: список товаров, одна строка = одна карточка ===== -->
 <div class="grid" id="atv">
+<!-- ===== КОФР: органайзер на заказ ===== -->
 <article class="card"><div class="card-body"><div class="tag">Кофр</div><h3>Органайзер в кофр на заказ (по замерам)</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="Органайзер в кофр на заказ (по замерам)">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>CF500EPS</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="CF500EPS">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>CF600</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="CF600">Заказать</button></div></div></article>
@@ -297,6 +315,7 @@ header{padding:22px 0;background:#0d100f}
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>PZ3000 старый</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="PZ3000 старый">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>BRP Can-Am G2</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="BRP Can-Am G2">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>R307 Shark</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="R307 Shark">Заказать</button></div></div></article>
+<!-- ===== КОФР R307 Shark ===== -->
 <article class="card"><div class="card-body"><div class="tag">RM ATV</div><h3>Кофр R307 Shark</h3><p>Кофр для квадроцикла с красной EVA-отделкой и удобной организацией пространства.</p><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="RM ATV R307 Shark">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>BRP G3 139 L</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="BRP G3 139 L">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>BRP570</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="BRP570">Заказать</button></div></div></article>
@@ -305,6 +324,7 @@ header{padding:22px 0;background:#0d100f}
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>PZ3000new</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="PZ3000new">Заказать</button></div></div></article>
 <article class="card"><div class="card-body"><div class="tag">Квадроцикл</div><h3>Polaris</h3><div class="card-bottom"><span class="price">Стоимость согласуем после выбора расцветки и комплектации</span><button class="btn primary order-atv" data-product="Polaris">Заказать</button></div></div></article>
 </div>
+<!-- ===== АВТОМОБИЛИ: форма заказа (новые карточки квадроциклов и кофров добавлять ВЫШЕ) ===== -->
 <div class="hidden" id="cars">
 <div class="form-panel"><div class="eyebrow">Автомобильные коврики</div><h2>Укажите свой автомобиль</h2><p class="muted">Напишите марку, модель и год выпуска. После заполнения заявки откроется страница ВКонтакте. Текст заявки автоматически скопируется — вставьте его в сообщение.</p>
 <form id="carForm"><div class="form-grid">
@@ -317,6 +337,7 @@ header{padding:22px 0;background:#0d100f}
 </div></div>
 <div class="hidden" id="buses">
 <div class="form-panel"><div class="eyebrow">Коврики для автобусов</div><h2>Подбор ковриков для автобуса</h2><p class="muted">Укажите марку и модель автобуса. Если нужно, добавьте год выпуска, модификацию и пожелания — подберём комплект и согласуем стоимость.</p>
+<!-- ===== АВТОБУСЫ: форма заказа ===== -->
 <form id="busForm"><div class="form-grid">
 <div class="field"><label for="busMake">Марка автобуса *</label><input id="busMake" placeholder="Например, ПАЗ, ЛиАЗ, Yutong" required=""/></div>
 <div class="field"><label for="busModel">Модель автобуса *</label><input id="busModel" placeholder="Например, 3204" required=""/></div>
@@ -326,8 +347,10 @@ header{padding:22px 0;background:#0d100f}
 </div><p class="form-note">После отправки откроется ВКонтакте. Текст заявки скопируется — вставьте его в сообщение.</p><button class="btn primary" type="submit">Отправить заявку во ВКонтакте ↗</button></form>
 </div></div>
 </section>
+<!-- ===== КОНТАКТЫ ===== -->
 <section class="wrap section" id="contacts"><div class="section-head"><div><div class="eyebrow">Контакты</div><h2>ЭВО-ВОРС</h2></div><div class="muted">Ярославль</div></div><p class="muted">Заказы и подбор комплектов — через ВКонтакте.</p><a class="btn primary" href="https://vk.com/aramis741" rel="noopener" target="_blank">Написать во ВКонтакте ↗</a></section>
 </main>
+<!-- ===== НИЗ САЙТА ===== -->
 <footer><div class="wrap">© ЭВО-ВОРС · EVA-коврики · Ярославль<br><a href="tel:+79605444814" style="display:inline-block;margin-top:10px;color:inherit;font-weight:800;text-decoration:none">☎ +7 960 544-48-14</a><br><a href="mailto:89605444814@yandex.ru" style="display:inline-block;margin-top:8px;color:inherit;font-weight:800;text-decoration:none">✉ 89605444814@yandex.ru</a></div></footer>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Наверх" title="Наверх">↑</button>
 <script>
@@ -337,7 +360,6 @@ function updateBackToTop(){backToTop.classList.toggle("visible",window.scrollY>4
 window.addEventListener("scroll",updateBackToTop,{passive:true});
 updateBackToTop();
 backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-
 const menuToggle=document.getElementById("menuToggle");
 const sideDrawer=document.getElementById("sideDrawer");
 const drawerBackdrop=document.getElementById("drawerBackdrop");
@@ -353,12 +375,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
 let drawerTouchX=0,drawerTouchY=0;
 document.addEventListener("touchstart",e=>{drawerTouchX=e.changedTouches[0].clientX;drawerTouchY=e.changedTouches[0].clientY;},{passive:true});
 document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-drawerTouchX,dy=e.changedTouches[0].clientY-drawerTouchY;if(Math.abs(dy)>Math.abs(dx))return;if(!sideDrawer.classList.contains("open")&&drawerTouchX<28&&dx>65)openDrawer();else if(sideDrawer.classList.contains("open")&&dx< -65)closeDrawer();},{passive:true});
-
 document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
  ["atv","cars","buses"].forEach(id=>document.getElementById(id).classList.toggle("hidden",btn.dataset.tab!==id));
 }));
-
 const vkUrl="https://vk.me/evavors";
 function sendToVk(message){
  // Сначала показываем готовый текст заказа: так он не пропадёт,
@@ -404,7 +424,7 @@ function sendToVk(message){
   window.location.href=mailto;
  };
 }
-
+/* ===== АКСЕССУАРЫ: название и максимальное количество ===== */
 const accessoryCatalog=[
  ["Мягкий вкладыш-органайзер EVA",1],
  ["Держатели инструмента",3],
@@ -455,7 +475,6 @@ document.querySelectorAll('#atv .card').forEach(card=>{
   sendToVk(msg);
  });
 });
-
 document.getElementById("carForm").addEventListener("submit",e=>{
  e.preventDefault();
  const make=document.getElementById("make").value.trim(), model=document.getElementById("model").value.trim();
@@ -463,8 +482,6 @@ document.getElementById("carForm").addEventListener("submit",e=>{
  const msg=`Здравствуйте! Хочу заказать EVA-коврики для автомобиля.\nМарка: ${make}\nМодель: ${model}\nГод: ${year||"не указан"}\nКузов/комплектация: ${trim||"не указано"}\nКомментарий: ${comment||"нет"}`;
  sendToVk(msg);
 });
-
-
 document.getElementById("busForm").addEventListener("submit",e=>{
  e.preventDefault();
  const make=document.getElementById("busMake").value.trim(), model=document.getElementById("busModel").value.trim();
@@ -472,7 +489,6 @@ document.getElementById("busForm").addEventListener("submit",e=>{
  const msg=`Здравствуйте! Хочу заказать EVA-коврики для автобуса.\nМарка: ${make}\nМодель: ${model}\nГод: ${year||"не указан"}\nМодификация: ${version||"не указана"}\nКомментарий: ${comment||"нет"}`;
  sendToVk(msg);
 });
-
 ;
 </script>
 </body>
